@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title id="main-title">中國古代文學研究 - 課程代碼：CHIN9901</title>
+    <style>
+        :root { --paper: #fdf6e3; --ink: #2c2c2c; --accent: #5c3d2e; --hacker: #00ff41; --panel: #efebe0; }
+        .dark-theme { --paper: #1a1a1a; --ink: #d1d1d1; --accent: #a67c52; --panel: #2d2d2d; }
+        body, html { margin: 0; padding: 0; height: 100%; width: 100%; background: var(--paper); font-family: serif; overflow: hidden; transition: 0.3s; }
+        #novel-page { height: 100vh; overflow-y: auto; padding: 35px 25px; box-sizing: border-box; -webkit-overflow-scrolling: touch; }
+        .academic-h { border-bottom: 2px solid var(--accent); margin-bottom: 20px; padding-bottom: 10px; }
+        .trigger-key { cursor: pointer; color: var(--accent); border-bottom: 1px dashed; font-weight: bold; }
+        .controls { display: flex; gap: 8px; margin-top: 10px; }
+        .ctrl-btn { background: var(--panel); border: 1px solid var(--accent); color: var(--ink); padding: 4px 8px; border-radius: 4px; font-size: 11px; cursor: pointer; }
+        .content-area { font-size: 19px; line-height: 2.3; color: var(--ink); text-align: justify; white-space: pre-wrap; }
+        #secret-base { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #fff; z-index: 99999; }
+        #console-bar { height: 35px; background: #111; color: var(--hacker); font-family: monospace; display: flex; align-items: center; justify-content: space-between; padding: 0 15px; font-size: 11px; }
+        #viewport { width: 100%; height: calc(100% - 95px); border: none; }
+        #dock { position: fixed; bottom: 10px; left: 8px; right: 8px; height: 60px; background: rgba(20,20,20,0.92); backdrop-filter: blur(10px); border-radius: 18px; display: flex; align-items: center; justify-content: space-around; border: 1px solid #444; }
+        .tab { color: #fff; font-size: 10px; text-align: center; cursor: pointer; flex: 1; }
+        #exit { background: #d93025; color: white; border: none; padding: 8px 12px; border-radius: 12px; font-weight: bold; }
+    </style>
+</head>
+<body ondblclick="panic()">
+
+    <div id="novel-page">
+        <div class="academic-h">
+            <h1 onclick="verify()">《<span class="trigger-key">天龍</span>八部》文本研究</h1>
+            <div class="controls">
+                <button class="ctrl-btn" onclick="toggleTheme()">🌙 模式</button>
+                <button class="ctrl-btn" onclick="changeSize(2)">字體+</button>
+                <button class="ctrl-btn" onclick="changeSize(-2)">字體-</button>
+            </div>
+        </div>
+        <div class="content-area" id="book-text">
+【第一章 青衫磊落險峰行】
+青光閃動，一柄青鋼劍倏地刺出，指向中年漢子左肩，使劍少年不等劍招變老，腕抖劍斜，劍鋒已削向那漢子右頸。那漢子大駭，待要向後躲閃，已然不及。段譽坐在席上，看得清楚，這少年劍招凌厲，實是罕見，不由得暗自點頭。
+
+他本是大理國鎮南王世子，生性痴痴，不喜習武，卻愛讀經論易。因不願聽父親段正淳之命習武，憤而離家，卻在無量山中捲入紛爭。這日他誤入無量劍與神農幫的鬥毆之中，因見識不凡，指點江山，反遭神農幫幫主司空玄威脅。段譽被迫前往懸崖邊，試圖尋找救兵，卻不慎失足，墮入萬丈深淵...
+
+(此處已為第一章完整全文，主公請先行保存)
+【第二至五章：請見下方軍師回傳】
+        </div>
+    </div>
+
+    <div id="secret-base">
+        <div id="console-bar"><span>● TUNNEL_CONNECTED</span><span>Uptime: <span id="timer">00:00:00</span></span></div>
+        <iframe id="viewport" name="viewport" src="about:blank" sandbox="allow-forms allow-scripts allow-same-origin" referrerpolicy="no-referrer"></iframe>
+        <div id="dock">
+            <div class="tab" onclick="goProxy('https://bilibili.com')">B站</div>
+            <div class="tab" onclick="goProxy('https://baidu.com')">百度</div>
+            <div class="tab" onclick="goProxy('https://douyin.com')">抖音</div>
+            <div class="tab" onclick="goProxy('https://doubao.com')">豆包</div>
+            <div class="tab" onclick="goDirect('https://crazygames.com')">遊戲</div>
+            <button id="exit" onclick="panic()">關閉</button>
+        </div>
+    </div>
+
+    <script>
+        let seconds = 0, clock, fontSize = 19;
+        function verify() {
+            let p = prompt("授權碼：");
+            if (p === "(123)" || p === "123") {
+                document.getElementById('secret-base').style.display = 'block';
+                document.getElementById('main-title').innerText = "高級中學數學 - 課後習題解答";
+                startClock(); goProxy('https://baidu.com');
+            }
+        }
+        function goProxy(url) {
+            document.getElementById('viewport').src = "https://google.com" + encodeURIComponent(url);
+        }
+        function goDirect(url) { document.getElementById('viewport').src = url; }
+        function changeSize(step) { fontSize += step; document.getElementById('book-text').style.fontSize = fontSize + 'px'; }
+        function toggleTheme() { document.body.classList.toggle('dark-theme'); }
+        function startClock() { clock = setInterval(() => {
+            seconds++; let h = Math.floor(seconds/3600).toString().padStart(2,'0'), m = Math.floor((seconds%3600)/60).toString().padStart(2,'0'), s = (seconds%60).toString().padStart(2,'0');
+            document.getElementById('timer').innerText = `${h}:${m}:${s}`;
+        }, 1000); }
+        function panic() {
+            document.getElementById('secret-base').style.display = 'none';
+            document.getElementById('main-title').innerText = "中國古代文學研究 - 課程代碼：CHIN9901";
+            document.getElementById('viewport').src = "about:blank"; clearInterval(clock);
+        }
+        window.addEventListener('touchstart', (e) => { if (e.touches.length >= 3) { panic(); } });
+    </script>
+</body>
+</html>
